@@ -1373,7 +1373,7 @@ function watch(el){if(el.tagName!=='IMG'&&el.tagName.toLowerCase()!=='image')ret
  apply(el)}
 function scan(r){if(r.querySelectorAll)r.querySelectorAll('img,image').forEach(watch);if(r.tagName==='IMG'||r.tagName.toLowerCase()==='image')watch(r)}
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan);if(m.type==='attributes')watch(m.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','href']});
-document.addEventListener('DOMContentLoaded',function(){scan(document)});})();
+document.addEventListener('DOMContentLoaded',function(){scan(document)});setInterval(function(){scan(document)},700);})();
 </script></head>
 <body>
 <header id="siteHeader" class="on-photo">
