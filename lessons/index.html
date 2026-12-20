@@ -1377,18 +1377,18 @@ document.addEventListener('DOMContentLoaded',function(){scan(document)});setInte
 </script></head>
 <body>
 <header id="siteHeader" class="on-photo">
- <a class="brand" id="brandLogo" href="#/" aria-label="SurfKarnataka home">
+ <a class="brand" id="brandLogo" href="/" aria-label="SurfKarnataka home">
   <img src="bf3723c7bac68d5a.png" srcset="bf3723c7bac68d5a.png 108w, 476a82d190a33f25.png 216w" alt="" width="52" height="52">
  </a>
  <nav aria-label="Main">
-  <a href="#/" data-nav="home">Home</a>
+  <a href="/" data-nav="home">Home</a>
   <a href="/contact/" data-nav="contact">Contact</a>
   <a href="/book/" data-nav="book" class="book-cta">Book</a>
  </nav>
 </header>
 <main id="app"></main>
 <div class="sticky-bar" id="stickyBar" aria-hidden="true">
- <a class="sticky-main" id="stickyMain" href="#/book?exp=beginner" tabindex="-1"
+ <a class="sticky-main" id="stickyMain" href="/book/?exp=beginner" tabindex="-1"
   aria-label="Book Beginner Surf session, ₹1,700 per person">
   <span class="p">₹1,700<small>Beginner session · Gokarna</small></span>
   <span class="go">Book beginner →</span>
@@ -1582,7 +1582,7 @@ function expCard(e,index){
  +'<ul class="exp-includes">'+e.includes.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ul>'
  +'</div></div></div>'
  +'<div class="exp-foot">'+priceHtml(e)
- +'<a class="btn btn-dark" href="#/book?exp='+e.id+'" aria-label="Book '+e.name+'">Book session</a>'
+ +'<a class="btn btn-dark" href="/book/?exp='+e.id+'" aria-label="Book '+e.name+'">Book session</a>'
  +'</div></div></article>';}
 /* Brand-accurate icons, drawn natively: WhatsApp glyph (not a
    generic chat bubble), Instagram gradient camera, phone handset.
@@ -2528,7 +2528,7 @@ function parseHash(){
  var parts=h.split("?");var route=(parts[0]||"home").toLowerCase();var anchor="";
  if(route==="lessons"){route="home";anchor="lessons";}
  if(["home","book","contact"].indexOf(route)<0)route="home";
- var q={};(parts[1]||"").split("&").forEach(function(p){
+ var q={};((parts[1]||"")||String(location.search||"").replace(/^\?/,"")).split("&").forEach(function(p){
   var kv=p.split("=");if(!kv[0])return;
   try{q[kv[0]]=decodeURIComponent((kv[1]||"").replace(/\+/g," "));}catch(e){q[kv[0]]="";}});
  return {route:route,q:q,anchor:anchor};}
