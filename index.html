@@ -1365,7 +1365,7 @@ function apply(el){var src=el.getAttribute('data-src')||el.getAttribute('src')||
  if(window.__A&&window.__A[key]){el.removeAttribute('srcset');el.removeAttribute('sizes');if(el.tagName.toLowerCase()==='image')el.setAttribute('href',window.__A[key]);else el.src=window.__A[key];return}
  if(loading[key]){loading[key].push(el);return}
  loading[key]=[el];
- var sc=document.createElement('script');sc.src='assets-js/'+src.split(' ')[0]+'.js';
+ var sc=document.createElement('script');sc.src='/assets-js/'+src.split(' ')[0]+'.js';
  sc.onload=function(){(loading[key]||[]).forEach(function(e){if(window.__A&&window.__A[key])e.removeAttribute('srcset');e.removeAttribute('sizes');if(e.tagName.toLowerCase()==='image')e.setAttribute('href',window.__A[key]);else e.src=window.__A[key]});delete loading[key]};
  document.head.appendChild(sc)}
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);apply(e.target)}})},{rootMargin:'600px'}):null;
@@ -1382,8 +1382,8 @@ document.addEventListener('DOMContentLoaded',function(){scan(document)});setInte
  </a>
  <nav aria-label="Main">
   <a href="#/" data-nav="home">Home</a>
-  <a href="#/contact" data-nav="contact">Contact</a>
-  <a href="#/book" data-nav="book" class="book-cta">Book</a>
+  <a href="/contact/" data-nav="contact">Contact</a>
+  <a href="/book/" data-nav="book" class="book-cta">Book</a>
  </nav>
 </header>
 <main id="app"></main>
@@ -2524,7 +2524,7 @@ function runCleanups(){cleanups.forEach(function(f){try{f();}catch(e){}});cleanu
 var routeOverride=null;
 function parseHash(){
  var raw=routeOverride!==null?routeOverride:String(location.hash||"");
- var h=raw.replace(/^#\/?/,"");
+ var h=raw.replace(/^#\/?/,"");if(!h){var pn=location.pathname.replace(/\/+$/,"");if(/\/book$/.test(pn))h="book";else if(/\/contact$/.test(pn))h="contact";else if(/\/lessons$/.test(pn))h="lessons";}
  var parts=h.split("?");var route=(parts[0]||"home").toLowerCase();var anchor="";
  if(route==="lessons"){route="home";anchor="lessons";}
  if(["home","book","contact"].indexOf(route)<0)route="home";
