@@ -1360,19 +1360,19 @@ footer{margin-top:48px;padding:40px 0 calc(40px + max(env(safe-area-inset-bottom
 </style>
 <script>
 (function(){var loading={};
-function apply(el){var src=el.getAttribute('data-src')||el.getAttribute('src');if(!src||src.indexOf('data:')===0)return;
+function apply(el){var src=el.getAttribute('data-src')||el.getAttribute('src')||el.getAttribute('href');if(!src||src.indexOf('data:')===0)return;
  var key='assets/'+src.split(' ')[0];
- if(window.__A&&window.__A[key]){el.removeAttribute('srcset');el.removeAttribute('sizes');el.src=window.__A[key];return}
+ if(window.__A&&window.__A[key]){el.removeAttribute('srcset');el.removeAttribute('sizes');if(el.tagName.toLowerCase()==='image')el.setAttribute('href',window.__A[key]);else el.src=window.__A[key];return}
  if(loading[key]){loading[key].push(el);return}
  loading[key]=[el];
  var sc=document.createElement('script');sc.src='assets-js/'+src.split(' ')[0]+'.js';
- sc.onload=function(){(loading[key]||[]).forEach(function(e){if(window.__A&&window.__A[key])e.removeAttribute('srcset');e.removeAttribute('sizes');e.src=window.__A[key]});delete loading[key]};
+ sc.onload=function(){(loading[key]||[]).forEach(function(e){if(window.__A&&window.__A[key])e.removeAttribute('srcset');e.removeAttribute('sizes');if(e.tagName.toLowerCase()==='image')e.setAttribute('href',window.__A[key]);else e.src=window.__A[key]});delete loading[key]};
  document.head.appendChild(sc)}
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);apply(e.target)}})},{rootMargin:'600px'}):null;
-function watch(el){if(el.tagName!=='IMG')return;var src=el.getAttribute('src');if(!src||src.indexOf('data:')===0)return;
+function watch(el){if(el.tagName!=='IMG'&&el.tagName.toLowerCase()!=='image')return;var src=el.getAttribute('src')||el.getAttribute('href');if(!src||src.indexOf('data:')===0)return;
  if(io&&!el.classList.contains('hero-img')&&!el.classList.contains('hero-patch'))io.observe(el);else apply(el)}
-function scan(r){if(r.querySelectorAll)r.querySelectorAll('img').forEach(watch);if(r.tagName==='IMG')watch(r)}
-new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan);if(m.type==='attributes')watch(m.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+function scan(r){if(r.querySelectorAll)r.querySelectorAll('img,image').forEach(watch);if(r.tagName==='IMG'||r.tagName.toLowerCase()==='image')watch(r)}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan);if(m.type==='attributes')watch(m.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','href']});
 document.addEventListener('DOMContentLoaded',function(){scan(document)});})();
 </script></head>
 <body>
