@@ -1362,11 +1362,11 @@ footer{margin-top:48px;padding:40px 0 calc(40px + max(env(safe-area-inset-bottom
 (function(){var loading={};
 function apply(el){var src=el.getAttribute('data-src')||el.getAttribute('src');if(!src||src.indexOf('data:')===0)return;
  var key='assets/'+src.split(' ')[0];
- if(window.__A&&window.__A[key]){el.src=window.__A[key];return}
+ if(window.__A&&window.__A[key]){el.removeAttribute('srcset');el.removeAttribute('sizes');el.src=window.__A[key];return}
  if(loading[key]){loading[key].push(el);return}
  loading[key]=[el];
  var sc=document.createElement('script');sc.src='assets-js/'+src.split(' ')[0]+'.js';
- sc.onload=function(){(loading[key]||[]).forEach(function(e){if(window.__A&&window.__A[key])e.src=window.__A[key]});delete loading[key]};
+ sc.onload=function(){(loading[key]||[]).forEach(function(e){if(window.__A&&window.__A[key])e.removeAttribute('srcset');e.removeAttribute('sizes');e.src=window.__A[key]});delete loading[key]};
  document.head.appendChild(sc)}
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);apply(e.target)}})},{rootMargin:'600px'}):null;
 function watch(el){if(el.tagName!=='IMG')return;var src=el.getAttribute('src');if(!src||src.indexOf('data:')===0)return;
