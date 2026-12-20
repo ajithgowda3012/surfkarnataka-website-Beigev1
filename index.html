@@ -1370,7 +1370,7 @@ function apply(el){var src=el.getAttribute('data-src')||el.getAttribute('src')||
  document.head.appendChild(sc)}
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);apply(e.target)}})},{rootMargin:'600px'}):null;
 function watch(el){if(el.tagName!=='IMG'&&el.tagName.toLowerCase()!=='image')return;var src=el.getAttribute('src')||el.getAttribute('href');if(!src||src.indexOf('data:')===0)return;
- if(io&&!el.classList.contains('hero-img')&&!el.classList.contains('hero-patch'))io.observe(el);else apply(el)}
+ apply(el)}
 function scan(r){if(r.querySelectorAll)r.querySelectorAll('img,image').forEach(watch);if(r.tagName==='IMG'||r.tagName.toLowerCase()==='image')watch(r)}
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan);if(m.type==='attributes')watch(m.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','href']});
 document.addEventListener('DOMContentLoaded',function(){scan(document)});})();
